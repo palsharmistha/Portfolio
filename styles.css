@@ -1,0 +1,451 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+header {
+  background-color: black;
+}
+
+#about {
+    background-color: #d4edf4; 
+    padding: 80px 0; /* Adjust padding as needed */
+}
+
+.about-introduction h2 {
+    font-size: 2.5rem; /* Larger heading size */
+    color: #343a40; /* Dark text color */
+    margin-bottom: 12px; /* Space below heading */
+}
+
+.about-introduction h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #2a5298;
+    margin-bottom: 18px;
+}
+
+.about-introduction p {
+    font-size: 1.1rem; /* Text size */
+    line-height: 1.8; /* Line spacing */
+}
+
+.about-introduction .tagline {
+    margin-top: 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1e3c72;
+    border-left: 3px solid #2a5298;
+    padding-left: 14px;
+}
+
+.about-image img {
+  border-radius: 90%; /* Rounded image */
+  box-shadow: 0 8px 16px rgba(26, 47, 199, 0.2); /* Increased shadow effect */
+  max-width: 100%; /* Ensure image fits container */
+}
+
+/* Optional: Customize animation duration and delay */
+.animate__animated {
+  animation-duration: 1.5s;
+  animation-delay: 0.3s;
+}
+
+
+/* Skills Section */
+#skills {
+  padding: 50px 0;
+}
+
+#skills .skill-card {
+  border: none;
+  background: #d4edf4;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+#skills .skill-card:hover {
+  transform: translateY(-5px);
+}
+
+#skills .card-title {
+  font-size: 1.15rem;
+  color: #333;
+}
+
+#skills .card-title i {
+  color: #007bff;
+  margin-right: 8px;
+}
+
+#skills .card-text {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Experience Section */
+#experience {
+  padding: 50px 0;
+}
+
+#experience .card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#experience .card-title {
+  color: #007bff;
+}
+
+/* Icon tiles for project cards — consistent style, unique accent per project */
+.icon-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.icon-image i {
+  font-size: 3.25rem;
+  color: #fff;
+  opacity: 0.95;
+}
+
+.icon-image-blue {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.icon-image-teal {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+
+.icon-image-red {
+  background: linear-gradient(135deg, #9d174d, #db2777);
+}
+
+/* Education Section */
+#education {
+  padding: 50px 0;
+}
+
+#education .card {
+  border: none;
+  background: #d4edf4;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#education .card-title {
+  font-size: 1.25rem;
+  color: black;
+}
+
+#education .card-text {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Projects Section */
+#projects {
+  padding: 50px 0;
+}
+
+#projects .card {
+  border: none;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#projects .square-image {
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+}
+
+#projects .card:hover .icon-image i {
+  transform: scale(1.1);
+}
+
+#projects .icon-image i {
+  transition: transform 0.35s ease;
+}
+
+#projects .card-title {
+  font-size: 1.25rem;
+  color: #007bff;
+}
+
+#projects .card-text {
+  font-size: 1rem;
+  color: #555;
+}
+
+#projects h2 {
+  color: #333;
+}
+
+.section-subtitle {
+  color: #777;
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.achievement-badge {
+  background-color: #fff3cd;
+  color: #7a5b00;
+  font-weight: 500;
+  font-size: 0.8rem;
+  padding: 0.4em 0.75em;
+  border-radius: 20px;
+}
+
+.achievement-badge i {
+  margin-right: 4px;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech-badge {
+  background-color: #eef4fb;
+  color: #2c5282;
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.4em 0.7em;
+  border-radius: 20px;
+}
+
+#projects .btn-primary i {
+  margin-right: 6px;
+}
+
+/* Style for certifications section */
+#certifications {
+  background-color: #f7fafc;
+  padding: 60px 0;
+}
+
+#certifications h2 {
+  font-weight: bold;
+  color: #333;
+}
+
+.cert-card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.cert-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.cert-card .card-title {
+  font-size: 1.05rem;
+  color: #333;
+  min-height: 48px;
+}
+
+.cert-issuer {
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.cert-date {
+  background-color: #eef4fb;
+  color: #2c5282;
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.4em 0.8em;
+  border-radius: 20px;
+}
+
+/* Graphic Design Section */
+#graphic-design h2 {
+  color: #333;
+}
+
+.gd-note {
+  font-size: 0.85rem;
+  color: #999;
+  display: block;
+}
+
+#gdTabs .nav-link {
+  color: #2c5282;
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 0.5em 1.4em;
+  margin: 0 6px;
+}
+
+#gdTabs .nav-link.active {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+}
+
+.gd-card {
+  position: relative;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.gd-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.gd-sample-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.7rem;
+  padding: 0.35em 0.7em;
+  border-radius: 20px;
+}
+
+.gd-placeholder,
+.gd-placeholder-lg {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2.2rem;
+}
+
+.gd-placeholder-lg {
+  height: 380px;
+  font-size: 3rem;
+}
+
+/* Real uploaded design images */
+.gd-img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #f3bf84;
+  display: block;
+}
+
+.gd-img-lg {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  background: #f3bf84;
+}
+
+
+.gd-tile-1 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+.gd-tile-2 { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+.gd-tile-3 { background: linear-gradient(135deg, #c94b4b, #4b134f); }
+.gd-tile-4 { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+.gd-tile-5 { background: linear-gradient(135deg, #f7971e, #ffd200); color: rgba(0,0,0,0.55); }
+.gd-tile-6 { background: linear-gradient(135deg, #11998e, #38ef7d); color: rgba(0,0,0,0.55); }
+
+.gd-card .card-body {
+  text-align: left;
+  padding: 1rem;
+}
+
+.gd-card .card-title {
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gd-desc {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+/* Keep carousel arrows visible against any background — image, gradient, or dark letterbox */
+#graphic-design .carousel-control-prev,
+#graphic-design .carousel-control-next {
+  width: 12%;
+  opacity: 1;
+}
+
+#graphic-design .carousel-control-prev-icon,
+#graphic-design .carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-size: 55% 55%;
+  transition: background-color 0.2s ease;
+}
+
+#graphic-design .carousel-control-prev:hover .carousel-control-prev-icon,
+#graphic-design .carousel-control-next:hover .carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Contact Section */
+#contact {
+  padding: 50px 0;
+}
+
+#contact ul {
+  padding: 0;
+}
+
+#contact ul li {
+  list-style: none;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+#contact ul li a {
+  color: #007bff;
+}
+
+/* Footer */
+footer {
+  background-color: #090909;
+  color: #fff;
+  padding: 20px 0;
+}
