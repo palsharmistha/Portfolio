@@ -449,3 +449,97 @@ footer {
   color: #fff;
   padding: 20px 0;
 }
+
+/* Safety net: nothing on the page should force horizontal scroll on small screens */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Let long badge text wrap instead of overflowing narrow cards */
+.achievement-badge,
+.gd-sample-badge {
+  white-space: normal;
+}
+
+/* ---------- Mobile adjustments ---------- */
+@media (max-width: 767px) {
+  .about-introduction h2 {
+    font-size: 1.9rem;
+  }
+
+  .about-introduction h3 {
+    font-size: 1rem;
+  }
+
+  .about-introduction p {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
+
+  #gdTabs {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  #gdTabs .nav-link {
+    font-size: 0.85rem;
+    padding: 0.45em 1em;
+    margin: 0 4px;
+  }
+
+  .icon-image i {
+    font-size: 2.5rem;
+  }
+
+  .cert-card .card-title {
+    min-height: unset;
+  }
+
+  .gd-img {
+    height: 200px;
+  }
+
+  #graphic-design .carousel-control-prev,
+  #graphic-design .carousel-control-next {
+    width: 18%;
+  }
+
+  #graphic-design .carousel-control-prev-icon,
+  #graphic-design .carousel-control-next-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1.05rem;
+  }
+
+  .about-introduction h2 {
+    font-size: 1.6rem;
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+  }
+
+  .achievement-badge,
+  .tech-badge,
+  .cert-date {
+    font-size: 0.7rem;
+  }
+}
