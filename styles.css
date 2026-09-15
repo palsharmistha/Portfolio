@@ -293,15 +293,20 @@ header {
   border-radius: 20px;
 }
 
-/* Graphic Design Section */
+/* ================================
+   Graphic Design Section (Case Study Showcase)
+   ================================ */
 #graphic-design h2 {
   color: #333;
 }
 
-.gd-note {
-  font-size: 0.85rem;
-  color: #999;
-  display: block;
+#graphic-design .section-subtitle {
+  max-width: 640px;
+  margin-bottom: 2rem !important;
+}
+
+#gdTabs {
+  margin-bottom: 2.75rem !important;
 }
 
 #gdTabs .nav-link {
@@ -310,6 +315,7 @@ header {
   border-radius: 20px;
   padding: 0.5em 1.4em;
   margin: 0 6px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 #gdTabs .nav-link.active {
@@ -317,111 +323,380 @@ header {
   color: #fff;
 }
 
-.gd-card {
-  position: relative;
-  border: none;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* --- Card shell --- */
+.gd-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
   cursor: pointer;
 }
 
-.gd-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+.gd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.08);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
 }
 
-.gd-sample-badge {
+.gd-card-link:hover .gd-card {
+  transform: scale(1.02);
+  box-shadow: 0 18px 34px rgba(20, 30, 60, 0.18);
+}
+
+/* --- Media area: ~75% of card --- */
+.gd-card-media {
+  position: relative;
+  flex: 0 0 auto;
+  height: 300px;
+  overflow: hidden;
+  background: #f3f4f7;
+}
+
+.gd-card-media > * {
+  height: 100%;
+}
+
+/* Hover overlay + "View Project" indicator */
+.gd-hover-overlay {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 5;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  font-weight: 500;
-  font-size: 0.7rem;
-  padding: 0.35em 0.7em;
-  border-radius: 20px;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(10, 14, 30, 0) 45%, rgba(10, 14, 30, 0.55) 100%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 4;
 }
 
-.gd-placeholder,
-.gd-placeholder-lg {
-  height: 220px;
+.gd-card-link:hover .gd-hover-overlay {
+  opacity: 1;
+}
+
+.gd-view-project {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateY(6px);
+  transition: transform 0.28s ease;
+}
+
+.gd-card-link:hover .gd-view-project {
+  transform: translateY(0);
+}
+
+.gd-view-project i {
+  font-size: 0.75rem;
+  transition: transform 0.28s ease;
+}
+
+.gd-card-link:hover .gd-view-project i {
+  transform: translateX(3px);
+}
+
+/* --- Info area: ~25% of card, tight vertical rhythm --- */
+.gd-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+}
+
+.gd-card-title {
+  color: #262a33;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.gd-card-tags {
+  color: #2c5282;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.gd-case-study-cta {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8a93a3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.gd-case-study-cta i {
+  font-size: 0.72rem;
+  transition: transform 0.25s ease;
+}
+
+.gd-card-link:hover .gd-case-study-cta {
+  color: #1e3c72;
+}
+
+.gd-card-link:hover .gd-case-study-cta i {
+  transform: translateX(4px);
+}
+
+/* --- Real uploaded design images --- */
+.gd-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Multi-photo grid for social campaigns (real photos or story mockups side-by-side) */
+.gd-story-grid {
+  display: flex;
+  height: 100%;
+  gap: 2px;
+}
+
+.gd-story-grid .gd-story {
+  flex: 1 1 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.gd-story-grid .gd-story img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* When a media area holds 3 square (1:1) posts side by side, size the whole
+   area to a 3:1 strip so each panel is itself square — this shows the full
+   post instead of cropping its sides. */
+.gd-card-media.gd-media-square-grid {
+  height: auto;
+}
+
+.gd-card-media.gd-media-square-grid .gd-story-grid {
+  aspect-ratio: 3 / 1;
+  height: auto;
+}
+
+/* Designed story mockup (used when no real artwork is available yet) */
+.gd-story-mock {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 10px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.gd-story-mock-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gd-story-mock-avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.gd-story-mock-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  flex: 1;
+}
+
+.gd-story-mock-headline {
+  height: 8px;
+  width: 70%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  margin-bottom: 6px;
+}
+
+.gd-story-mock-sub {
+  height: 5px;
+  width: 45%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.gd-story-mock-cta {
+  align-self: flex-start;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e3c72;
+}
+
+/* Branding preview: logo mark + palette + stationery mockup */
+.gd-brand-preview {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #f6f4f0;
+  padding: 20px;
+}
+
+.gd-brand-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 2.2rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
 }
 
-.gd-placeholder-lg {
-  height: 380px;
-  font-size: 3rem;
+.gd-brand-palette {
+  display: flex;
+  gap: 8px;
 }
 
-/* Real uploaded design images */
-.gd-img {
-  width: 100%;
-  height: 220px;
-  object-fit: contain;
-  background: #f3bf84;
-  display: block;
+.gd-brand-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
 }
 
-.gd-img-lg {
-  width: 100%;
-  max-height: 70vh;
-  object-fit: contain;
-  display: block;
-  background: #f3bf84;
+.gd-brand-stationery {
+  position: relative;
+  width: 128px;
+  height: 76px;
 }
 
+.gd-brand-card {
+  position: absolute;
+  width: 108px;
+  height: 66px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+  padding: 10px;
+}
 
+.gd-brand-card.gd-brand-card-back {
+  top: 10px;
+  left: 14px;
+  transform: rotate(-6deg);
+  opacity: 0.75;
+}
+
+.gd-brand-card.gd-brand-card-front {
+  top: 0;
+  left: 0;
+  transform: rotate(3deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.gd-brand-card-front .gd-brand-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+
+.gd-brand-card-front .gd-brand-line {
+  height: 3px;
+  border-radius: 3px;
+  background: #dfe3ea;
+}
+
+.gd-brand-card-front .gd-brand-line.short {
+  width: 55%;
+}
+
+/* Poster / banner mini grid preview */
+.gd-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  height: 100%;
+  padding: 14px;
+  background: #f3f4f7;
+}
+
+.gd-poster-tile {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px 7px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.gd-poster-tile .gd-poster-line {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  margin-bottom: 4px;
+}
+
+.gd-poster-tile .gd-poster-line.short {
+  width: 55%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* Shared accent gradients — reused across card previews and case study pages */
 .gd-tile-1 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
 .gd-tile-2 { background: linear-gradient(135deg, #1e3c72, #2a5298); }
 .gd-tile-3 { background: linear-gradient(135deg, #c94b4b, #4b134f); }
 .gd-tile-4 { background: linear-gradient(135deg, #0f766e, #14b8a6); }
-.gd-tile-5 { background: linear-gradient(135deg, #f7971e, #ffd200); color: rgba(0,0,0,0.55); }
-.gd-tile-6 { background: linear-gradient(135deg, #11998e, #38ef7d); color: rgba(0,0,0,0.55); }
+.gd-tile-5 { background: linear-gradient(135deg, #f7971e, #ffd200); color: rgba(0,0,0,0.6); }
+.gd-tile-6 { background: linear-gradient(135deg, #11998e, #38ef7d); color: rgba(0,0,0,0.6); }
+.gd-tile-7 { background: linear-gradient(135deg, #e8a6b8, #c9a7e0); }
+.gd-tile-8 { background: linear-gradient(135deg, #14142b, #e94560); }
 
-.gd-card .card-body {
-  text-align: left;
-  padding: 1rem;
-}
+@media (max-width: 767px) {
+  .gd-card-media {
+    height: 240px;
+  }
 
-.gd-card .card-title {
-  color: #333;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.gd-desc {
-  color: #777;
-  font-size: 0.85rem;
-}
-
-/* Keep carousel arrows visible against any background — image, gradient, or dark letterbox */
-#graphic-design .carousel-control-prev,
-#graphic-design .carousel-control-next {
-  width: 12%;
-  opacity: 1;
-}
-
-#graphic-design .carousel-control-prev-icon,
-#graphic-design .carousel-control-next-icon {
-  background-color: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  width: 2.4rem;
-  height: 2.4rem;
-  background-size: 55% 55%;
-  transition: background-color 0.2s ease;
-}
-
-#graphic-design .carousel-control-prev:hover .carousel-control-prev-icon,
-#graphic-design .carousel-control-next:hover .carousel-control-next-icon {
-  background-color: rgba(0, 0, 0, 0.75);
+  .gd-brand-logo {
+    width: 54px;
+    height: 54px;
+    font-size: 1.15rem;
+  }
 }
 
 /* Contact Section */
@@ -457,8 +732,7 @@ html, body {
 }
 
 /* Let long badge text wrap instead of overflowing narrow cards */
-.achievement-badge,
-.gd-sample-badge {
+.achievement-badge {
   white-space: normal;
 }
 
@@ -502,25 +776,6 @@ html, body {
 
   .cert-card .card-title {
     min-height: unset;
-  }
-
-  .gd-img {
-    height: 200px;
-  }
-
-  #graphic-design .carousel-control-prev,
-  #graphic-design .carousel-control-next {
-    width: 18%;
-  }
-
-  #graphic-design .carousel-control-prev-icon,
-  #graphic-design .carousel-control-next-icon {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .modal-body {
-    padding: 1rem;
   }
 }
 

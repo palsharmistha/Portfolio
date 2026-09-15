@@ -1,0 +1,242 @@
+/* Case Study Page — shared styles */
+
+body.cs-body {
+  background: #fbfbfc;
+}
+
+.cs-topbar {
+  background: #000;
+  padding: 18px 0;
+}
+
+.cs-back-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-back-link i {
+  transition: transform 0.2s ease;
+}
+
+.cs-back-link:hover {
+  color: #cdd6e8;
+}
+
+.cs-back-link:hover i {
+  transform: translateX(-3px);
+}
+
+.cs-hero {
+  padding: 64px 0 40px;
+}
+
+.cs-tags {
+  color: #2c5282;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cs-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1a1d24;
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+
+.cs-summary {
+  font-size: 1.1rem;
+  color: #5a6272;
+  max-width: 680px;
+  line-height: 1.7;
+}
+
+.cs-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #e7e9ee;
+}
+
+.cs-meta-item h6 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9aa2b1;
+  margin-bottom: 6px;
+}
+
+.cs-meta-item p {
+  font-size: 0.95rem;
+  color: #262a33;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Hero visual stage — houses the large mockup / imagery for each project */
+.cs-hero-visual {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(20, 30, 60, 0.14);
+  margin-top: 40px;
+  height: 420px;
+}
+
+/* When the hero holds 3 square (1:1) posts side by side, size the strip to
+   a 3:1 ratio so each panel is square and the full post artwork shows. */
+.cs-hero-visual.cs-hero-visual--square-grid {
+  height: auto;
+}
+
+.cs-hero-visual.cs-hero-visual--square-grid .gd-story-grid {
+  aspect-ratio: 3 / 1;
+  height: auto;
+}
+
+.cs-section {
+  padding: 48px 0;
+}
+
+.cs-section h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1d24;
+  margin-bottom: 16px;
+}
+
+.cs-section p {
+  color: #5a6272;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  max-width: 760px;
+}
+
+.cs-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 900px;
+}
+
+.cs-highlights li {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.06);
+  color: #3a4050;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cs-highlights li i {
+  color: #2a5298;
+  margin-top: 3px;
+}
+
+/* Supporting gallery grid: reuses larger versions of the mockup components */
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.cs-gallery-item {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 8px 22px rgba(20, 30, 60, 0.1);
+}
+
+.cs-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-next-project {
+  background: #14171f;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.cs-next-project p {
+  color: #9aa2b1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.cs-next-project a {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cs-next-project a i {
+  transition: transform 0.25s ease;
+}
+
+.cs-next-project a:hover i {
+  transform: translateX(6px);
+}
+
+/* Scale up the reused mockup components when they appear as the large hero visual */
+.cs-hero-visual .gd-brand-preview { gap: 30px; }
+.cs-hero-visual .gd-brand-logo { width: 132px; height: 132px; font-size: 2.6rem; border-radius: 30px; }
+.cs-hero-visual .gd-brand-swatch { width: 38px; height: 38px; border-radius: 9px; }
+.cs-hero-visual .gd-brand-stationery { width: 260px; height: 150px; }
+.cs-hero-visual .gd-brand-card { width: 220px; height: 132px; padding: 20px; }
+.cs-hero-visual .gd-brand-card-back { top: 20px; left: 26px; }
+.cs-hero-visual .gd-brand-card-front { gap: 10px; }
+.cs-hero-visual .gd-brand-card-front .gd-brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+.cs-hero-visual .gd-brand-card-front .gd-brand-line { height: 6px; }
+
+.cs-hero-visual .gd-story-mock { padding: 26px 18px; }
+.cs-hero-visual .gd-story-mock-avatar { width: 26px; height: 26px; }
+.cs-hero-visual .gd-story-mock-bar { height: 6px; }
+.cs-hero-visual .gd-story-mock-headline { height: 14px; margin-bottom: 10px; }
+.cs-hero-visual .gd-story-mock-sub { height: 8px; }
+.cs-hero-visual .gd-story-mock-cta { font-size: 0.8rem; padding: 7px 16px; margin-top: 10px; }
+
+.cs-hero-visual .gd-poster-grid { padding: 22px; gap: 14px; }
+.cs-hero-visual .gd-poster-tile { border-radius: 12px; padding: 16px; }
+.cs-hero-visual .gd-poster-line { height: 7px; margin-bottom: 8px; }
+.cs-hero-visual .gd-poster-line.short { height: 5px; }
+
+@media (max-width: 767px) {
+  .cs-hero-visual .gd-brand-logo { width: 90px; height: 90px; font-size: 1.8rem; }
+  .cs-hero-visual .gd-brand-stationery { width: 190px; height: 110px; }
+  .cs-hero-visual .gd-brand-card { width: 160px; height: 96px; padding: 14px; }
+}
+
+@media (max-width: 767px) {
+  .cs-title { font-size: 1.7rem; }
+  .cs-hero { padding: 40px 0 24px; }
+  .cs-hero-visual { height: 260px; }
+  .cs-gallery { grid-template-columns: 1fr; }
+
+  .cs-meta-row { gap: 20px; }
+}
